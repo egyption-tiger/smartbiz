@@ -1,0 +1,50 @@
+/* بيجيب كل أدوات Tailwind (الـ utilities زي flex و p-4 و text-white) */
+@import "tailwindcss";
+
+/*
+  @theme: هنا بنعرّف "التصميم" بتاع الموقع (Design Tokens).
+  أي متغير بنكتبه هنا Tailwind بيحوله لـ classes جاهزة:
+    --color-brand  ->  bg-brand / text-brand / border-brand
+    --font-heading ->  font-heading
+    --animate-marquee -> animate-marquee
+*/
+@theme {
+  --color-brand: #e5195e;
+  --color-brand-dark: #c4124e; /* درجة أغمق للـ hover */
+  --color-dark: #0b0b0b; /* الأسود بتاع الخلفيات */
+  --color-dark-soft: #151515; /* أسود أفتح شوية للكروت */
+
+  --font-heading: "Roboto Condensed", sans-serif; /* العناوين */
+  --font-body: "Roboto", sans-serif; /* النصوص */
+
+  /* حركة شريط اللوجوهات: بيتحرك لحد نص عرضه، وبما إننا كرّرنا اللوجوهات مرتين فالتكرار مش باين */
+  --animate-marquee: marquee 25s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* @layer base: ستايل عام بيتطبق على عناصر HTML نفسها */
+@layer base {
+  html {
+    scroll-behavior: smooth; /* سكرول ناعم عند الضغط على روابط الصفحة */
+  }
+  body {
+    font-family: var(--font-body);
+    color: #333;
+    /* بيمنع ظهور سكرول أفقي لو عنصر زاد عن عرض الشاشة */
+    overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+}
